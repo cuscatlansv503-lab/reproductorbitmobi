@@ -1,0 +1,38 @@
+{
+  "playerConfig": {
+    "title": "Reproductor IPTV",
+    "lang": "es",
+    "sdk": "bitmovin-player-web-8",
+    "sdkUrl": "https://cdn.bitmovin.com/player/web/8/bitmovinplayer.js",
+    "playerOptions": {
+      "key": "11d3698c-efdf-42f1-8769-54663995de2b",
+      "analytics": false,
+      "cast": {
+        "enable": true
+      },
+      "playback": {
+        "autoplay": true,
+        "muted": false,
+        "volume": 100
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "accentColor": "#6366f1",
+        "watermarkUrl": "https://eduveel1.github.io/baleada/img/iRTVW_PLAYER.png"
+      }
+    },
+    "security": {
+      "disableContextMenu": true,
+      "blockDevToolsShortcuts": true,
+      "licensingOverride": true
+    }
+  },
+  "canalActual": {
+    "title": "FOX+",
+    "file": "https://live1-ott.izzigo.tv/14/out/u/dash/FOX-ONE-PLUS-HD/default.mpd",
+    "keyId": "fa2333198b068c64561263fb7264d74c",
+    "key": "a9b9fce5b9cc409d925250484f7dde90"
+  },
+  "htmlDocument": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n    <meta http-equiv=\"cache-control\" content=\"no-cache\">\n    <meta http-equiv=\"pragma\" content=\"no-cache\">\n    <meta name=\"robots\" content=\"noindex\">\n    <meta name=\"referrer\" content=\"none\">\n    <title>Reproductor IPTV</title>\n    <script src=\"https://cdn.bitmovin.com/player/web/8/bitmovinplayer.js\"></script>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n            -webkit-tap-highlight-color: transparent;\n        }\n        html, body {\n            width: 100%;\n            height: 100%;\n            background: #000;\n            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;\n            color: #fff;\n            overflow: hidden;\n        }\n        #player-wrapper {\n            position: relative;\n            width: 100vw;\n            height: 100vh;\n            background: #000;\n        }\n        #player {\n            width: 100%;\n            height: 100%;\n        }\n        #status {\n            position: absolute;\n            inset: 0;\n            z-index: 100;\n            background: #000;\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            justify-content: center;\n            gap: 15px;\n            padding: 20px;\n            text-align: center;\n        }\n        .spinner {\n            width: 40px;\n            height: 40px;\n            border: 4px solid rgba(255, 255, 255, 0.1);\n            border-top-color: #6366f1;\n            border-radius: 50%;\n            animation: spin 0.75s linear infinite;\n        }\n        @keyframes spin {\n            to { transform: rotate(360deg); }\n        }\n        .s-title {\n            font-size: 1rem;\n            font-weight: 500;\n            color: #fff;\n        }\n        .bmpui-ui-watermark {\n            background-image: url(\"https://eduveel1.github.io/baleada/img/iRTVW_PLAYER.png\");\n            top: 0;\n            left: 0;\n            min-width: 5em;\n        }\n        .bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-playbackposition,\n        .bmpui-ui-volumeslider .bmpui-seekbar .bmpui-seekbar-playbackposition {\n            background-color: #6366f1;\n        }\n        .bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-playbackposition-marker,\n        .bmpui-ui-volumeslider .bmpui-seekbar .bmpui-seekbar-playbackposition-marker {\n            border-color: #6366f1;\n            background-color: #6366f1;\n        }\n        .bmpui-ui-selectbox,\n        .bmpui-on {\n            color: #6366f1;\n        }\n    </style>\n</head>\n<body>\n<div id=\"player-wrapper\">\n    <div id=\"status\">\n        <div class=\"spinner\"></div>\n        <div class=\"s-title\" id=\"status-text\">Cargando transmisión...</div>\n    </div>\n    <div id=\"player\"></div>\n</div>\n<script>\nvar canalActual = {\n    title: \"FOX+\",\n    file: \"https://live1-ott.izzigo.tv/14/out/u/dash/FOX-ONE-PLUS-HD/default.mpd\",\n    keyId: \"fa2333198b068c64561263fb7264d74c\",\n    key: \"a9b9fce5b9cc409d925250484f7dde90\"\n};\n\n(function () {\n    document.addEventListener('contextmenu', function (e) { e.preventDefault(); });\n    document.addEventListener('keydown', function (e) {\n        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'C', 'J'].indexOf(e.key) > -1)) {\n            e.preventDefault();\n        }\n    });\n})();\n\n(function () {\n    var GRANT = 'data:text/plain;charset=utf-8;base64,eyJzdGF0dXMiOiJncmFudGVkIiwibWVzc2FnZSI6IlRoZXJlIHlvdSBnby4ifQ==';\n    function override(u) {\n        var wm = document.querySelector('button.bmpui-ui-watermark');\n        if (wm) wm.setAttribute('disabled', 'disabled');\n        if (u && typeof u === 'string') {\n            if (u.indexOf('licensing.bitmovin.com/licensing') > -1) return GRANT;\n            if (u.indexOf('licensing.bitmovin.com/impression') > -1) return GRANT;\n        }\n        return u;\n    }\n    var _open = XMLHttpRequest.prototype.open;\n    XMLHttpRequest.prototype.open = function () {\n        arguments[1] = override(arguments[1]);\n        return _open.apply(this, arguments);\n    };\n})();\n\ndocument.addEventListener('DOMContentLoaded', function () {\n    var statusEl = document.getElementById('status');\n    var statusText = document.getElementById('status-text');\n\n    function showPlayer() {\n        statusEl.style.display = 'none';\n    }\n\n    function showLoading(msg) {\n        statusText.innerText = msg;\n        statusEl.style.display = 'flex';\n    }\n\n    var playerInstance = new bitmovin.player.Player(document.getElementById('player'), {\n        key: '11d3698c-efdf-42f1-8769-54663995de2b',\n        analytics: false,\n        cast: { enable: true },\n        playback: { autoplay: true, muted: false },\n        style: { width: '100%', height: '100%' }\n    });\n\n    function cargarCanal(canal) {\n        showLoading(\"Cargando \" + canal.title + \"...\");\n\n        var source = {\n            dash: canal.file\n        };\n\n        if (canal.keyId && canal.key) {\n            source.drm = {\n                clearkey: [\n                    {\n                        keyId: canal.keyId,\n                        key: canal.key\n                    }\n                ]\n            };\n        }\n\n        playerInstance.load(source).then(function () {\n            showPlayer();\n            playerInstance.play();\n            playerInstance.unmute();\n            playerInstance.setVolume(100);\n        }).catch(function (err) {\n            console.error('Error cargando canal:', err);\n            statusText.innerText = \"Error al reproducir el canal. Verifica la conexión o las llaves DRM.\";\n        });\n    }\n\n    cargarCanal(canalActual);\n});\n</script>\n</body>\n</html>"
+}
